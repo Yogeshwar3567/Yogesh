@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine?</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe6f0, #ffd1dc);
+      font-family: system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      width: min(90%, 420px);
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      position: absolute;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #yes {
+      left: 20%;
+      background: #ff3b7a;
+      color: white;
+    }
+
+    #no {
+      left: 55%;
+      background: #e5e7eb;
+    }
+
+    #result {
+      display: none;
+      margin-top: 20px;
+      font-size: 26px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Will you accept my apology and be my Valentine sheebumaa? 💖</h1>
+
+    <div class="buttons" id="area">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="result">YAY!!! 🎉❤️</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const area = document.getElementById("area");
+    const result = document.getElementById("result");
+
+    // No button runs away 😈
+    area.addEventListener("mousemove", e => {
+      const rect = area.getBoundingClientRect();
+      const x = Math.random() * (rect.width - noBtn.offsetWidth);
+      const y = Math.random() * (rect.height - noBtn.offsetHeight);
+
+      const dist = Math.hypot(
+        e.clientX - noBtn.getBoundingClientRect().left,
+        e.clientY - noBtn.getBoundingClientRect().top
+      );
+
+      if (dist < 120) {
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+
+    // YES button → confetti → WhatsApp redirect
+    yesBtn.onclick = () => {
+      result.style.display = "block";
+      confetti();
+
+      setTimeout(() => {
+        const phone = "916383292951"; // 🔴 REPLACE with YOUR number (no +, no spaces)
+        const message = encodeURIComponent("Yes ❤️ I am your Valentine 😘 unblock and let start newlife");
+        window.location.href = `https://wa.me/${phone}?text=${message}`;
+      }, 1500);
+    };
+  </script>
+</body>
+</html>
